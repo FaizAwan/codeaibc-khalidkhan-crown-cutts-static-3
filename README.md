@@ -1,2 +1,5 @@
-# codeaibc-khalidkhan-crown-cutts-static-3
-Crown Cutts Static by khalid
+# Crown Cutts Static
+
+Built by **khalid** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/khalidkhan/crown-cutts-static-3/

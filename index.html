@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crown Cutts — Luxury Hair Salon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0e;color:#f5f2eb;font-family:system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}header{position:sticky;top:0;background:rgba(11,11,14,.92);border-bottom:1px solid #2a2415}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.logo{font-family:Georgia,serif;font-size:28px;color:#d4af37}
+.btn{display:inline-block;background:linear-gradient(135deg,#d4af37,#f1d27a);color:#171205;padding:13px 22px;border-radius:999px;font-weight:700;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#f5f2eb;border:1px solid #d4af37}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:64px 0}
+.badge{color:#d4af37;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:1.02;margin:14px 0}h1 span,h2 span{color:#d4af37}
+.lead{color:#cfc8b8;font-size:18px;line-height:1.6}.hero img{width:100%;border-radius:24px;border:2px solid #d4af37}
+section{padding:52px 0}h2{font-family:Georgia,serif;font-size:40px;margin:0 0 8px}.sub,.muted{color:#bdb5a4}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.tab{background:#17171d;color:#f5f2eb;border:1px solid #333;padding:10px 16px;border-radius:999px;cursor:pointer}
+.tab.active{background:#d4af37;color:#171205;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.25);border-radius:20px;padding:22px}
+.price{color:#d4af37;font-size:24px;font-weight:800}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px}
+form{display:grid;gap:14px;max-width:640px}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#14141a;color:#f5f2eb}
+footer{border-top:1px solid #2a2415;padding:34px 0;color:#bdb5a4}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:36px 0}}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">Crown Cutts</div><a class="btn" href="#book">Book Appointment</a></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="badge">Precision Grooming &amp; Hair Styling</div>
+<h1>Look Sharp.<br><span>Feel Royal.</span></h1>
+<p class="lead">Luxury haircuts, beard grooming, hair color and complete packages in a premium salon experience.</p>
+<p><a class="btn" href="#book">Book an Appointment</a> <a class="btn ghost" href="#services">View Services &amp; Prices</a></p>
+<p><a href="https://wa.me/923058545286">WhatsApp: 0305 8545286</a></p></div>
+<img src="images/salon-01.jpg" alt="Crown Cutts salon"></div>
+<section id="services"><h2>Services <span>&amp; Prices</span></h2><p class="sub">Sample prices shown. Confirm final price on WhatsApp.</p>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section><h2>Gallery</h2><div class="gallery">
+<img src="images/salon-02.jpg" alt="Salon"><img src="images/salon-03.jpg" alt="Salon"><img src="images/salon-04.jpg" alt="Salon"><img src="images/salon-05.jpg" alt="Salon">
+<img src="images/salon-06.jpg" alt="Salon"><img src="images/salon-07.jpg" alt="Salon"><img src="images/salon-08.jpg" alt="Salon"><img src="images/salon-01.jpg" alt="Salon">
+</div></section>
+<section id="book"><h2>Book <span>Appointment</span></h2><p class="sub">Fill this form and send your booking on WhatsApp.</p>
+<form id="form"><input id="name" placeholder="Your name" required><input id="phone" placeholder="Phone number" required>
+<select id="service"></select><input id="date" type="date" required>
+<select id="time"><option>11:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option><option>8:00 PM</option></select>
+<button class="btn" type="submit">Send Booking on WhatsApp</button></form></section>
+</main><footer><div class="wrap">Crown Cutts — Luxury Hair Salon<br>Open daily 11 AM to 10 PM<br>WhatsApp 0305 8545286</div></footer>
+<script>
+const SERVICES=[
+{cat:"Haircuts",name:"Classic Haircut",price:800,time:"30 min",desc:"Clean classic cut and finish."},
+{cat:"Haircuts",name:"Skin Fade",price:1000,time:"40 min",desc:"Sharp fade with premium finish."},
+{cat:"Haircuts",name:"Kids Haircut",price:600,time:"25 min",desc:"Gentle styling for kids."},
+{cat:"Beard & Grooming",name:"Beard Trim",price:500,time:"20 min",desc:"Shape, trim and clean lines."},
+{cat:"Beard & Grooming",name:"Royal Shave",price:700,time:"30 min",desc:"Hot towel royal shave."},
+{cat:"Hair Color & Treatments",name:"Hair Color",price:3500,time:"90 min",desc:"Full hair color service."},
+{cat:"Hair Color & Treatments",name:"Keratin Treatment",price:8000,time:"150 min",desc:"Smooth and shiny hair treatment."},
+{cat:"Packages",name:"Gentleman Package",price:2500,time:"75 min",desc:"Haircut, beard and facial."},
+{cat:"Packages",name:"Royal Package",price:4500,time:"120 min",desc:"Complete premium grooming package."}];
+const cats=[...new Set(SERVICES.map(s=>s.cat))],tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),sel=document.getElementById('service');
+function show(cat){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.textContent===cat));
+grid.innerHTML=SERVICES.filter(s=>s.cat===cat).map(s=>'<div class="card"><h3>'+s.name+'</h3><p class="muted">'+s.desc+'</p><p class="price">Rs '+s.price.toLocaleString()+'</p><p class="muted">'+s.time+'</p><a class="btn" href="#book" onclick="document.getElementById(\'service\').value=\''+s.name+'\'">Book This</a></div>').join('');}
+cats.forEach((c,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=c;b.onclick=()=>show(c);tabs.appendChild(b);if(i===0)show(c);});
+sel.innerHTML=SERVICES.map(s=>'<option>'+s.name+'</option>').join('');
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+const msg='Assalamualaikum, booking chahye.%0AName: '+encodeURIComponent(name.value)+'%0APhone: '+encodeURIComponent(phone.value)+'%0AService: '+encodeURIComponent(service.value)+'%0ADate: '+date.value+'%0ATime: '+encodeURIComponent(time.value);
+location.href='https://wa.me/923058545286?text='+msg;};
+</script></body></html>
